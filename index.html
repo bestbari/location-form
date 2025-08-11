@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Get Location and Open Form</title>
+</head>
+<body>
+  <p>Tap the button to share location.</p>
+  <button id="getLocationBtn">Get location & open form</button>
+
+  <script>
+    // Base form URL (no lat/lng values yet)
+    const formBaseUrl = "https://docs.google.com/forms/d/e/1FAIpQLSc6rlJyhh3-V_1No_Dok1n9uWvaakMgvEFB7mc9qSIxmy0uDQ/viewform?usp=pp_url";
+
+    // Your location field ID
+    const locationEntry = "entry.26301381";
+
+    document.getElementById("getLocationBtn").addEventListener("click", function() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+
+          // Combine lat and lng into one value like "lat,lng"
+          const locationValue = `${lat},${lng}`;
+
+          // Construct the prefilled URL
+          const prefillUrl = `${formBaseUrl}&${locationEntry}=${encodeURIComponent(locationValue)}`;
+
+          // Redirect to the form
+          window.location.href = prefillUrl;
+
+        }, function(error) {
+          alert("Location access denied or unavailable. Redirecting without location.");
+          window.location.href = formBaseUrl; // fallback
+        });
+      } else {
+        alert("Geolocation is not supported by this browser.");
+        window.location.href = formBaseUrl; // fallback
+      }
+    });
+  </script>
+</body>
+</html>
